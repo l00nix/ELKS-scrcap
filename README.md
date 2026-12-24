@@ -101,7 +101,7 @@ make install DESTDIR=/path/to/staging-root
 
 The build targets the 8086 and audits the retained ELF, disassembly and near-memory
 layout. Output is `build/scrcap`. Install paths are `/bin/scrcap` and
-`/lib/scrcap/{copying,usage.txt}`; every installed component fits 8.3 naming.
+`/lib/scrcap/copying` and `/lib/man1/scrcap.1`; every installed component fits 8.3 naming.
 The staging root must exist on the host; do not point it at an unintended filesystem.
 
 [External build and EPT integration](integration/README.md) includes the package
@@ -130,3 +130,9 @@ Inspired by [GEMCAP](https://www.ledudu.com/HPLX/super7.html), Natural Software'
 DOS resident screen-capture utility, documented in the preserved S.U.P.E.R. archive
 under “Screen Capture.” GEMCAP saved GEM `.IMG` files; ELKS-scrcap uses BMP/PBM.
 The hotkey-to-file workflow is the inspiration; no GEMCAP source or binaries are included.
+
+## Installed manual
+
+Use `man scrcap` on ELKS. On smaller images, `more /lib/man1/scrcap.1` reads the uncompressed source.
+
+EPT package 0.5.1 is a documentation-only revision with the existing executable version and man pages.

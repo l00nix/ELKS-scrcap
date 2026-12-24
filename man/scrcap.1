@@ -1,0 +1,60 @@
+.TH SCRCAP 1
+.SH NAME
+scrcap - capture the IBM-compatible ELKS physical display
+.SH SYNOPSIS
+.B scrcap
+[options] [new-file.bmp]
+.SH DESCRIPTION
+Capture the local console using /dev/kmem (normally root).
+With no filename, chooses CAP0000.BMP or the next unused number.
+Existing files are never overwritten. Capture while drawing is idle.
+.SH OPTIONS
+.TP
+.B -f bmp|pbm
+Select output format.
+.TP
+.B -i
+Invert the image.
+.TP
+.B -d seconds
+Delay capture.
+.TP
+.B -q
+Quiet output.
+.TP
+.B --backend auto|pc|hp|cga|ega|vga
+Choose display backend; default auto.
+.TP
+.B --rows 1..60
+Override text row geometry.
+.TP
+.B --height 8|14|16
+Override text character height.
+.TP
+.B --font FILE
+256 glyphs, height bytes per glyph, MSB-left scanlines.
+.TP
+.B --ega-state INDEX,READMAP,MODE
+Supply exact known EGA graphics controller state for original EGA;
+never guess these values.
+.TP
+.B --watch DIR
+SIGUSR1 captures; SIGTERM stops. Redirect output to a log.
+.TP
+.B --hotkey DIR
+Requires a separate compatible HP kernel patch.
+.SH LIMITATIONS
+PC text modes 0-3/7, CGA 6, EGA 10h and VGA 12h are supported in standard
+BIOS layouts. Mode 10h requires an explicit ega or vga backend.
+Planar captures use the red bit plane for monochrome output.
+Text uses 8-pixel cells; cursor, blink and ninth dot are omitted.
+Loaded EGA/VGA font RAM is not read; the fallback font is scaled unless
+an exact font file is supplied. Success output identifies the font source.
+Captures the physical console; a Telnet screen is not captured.
+.SH EXAMPLES
+.nf
+scrcap --backend pc -d 15 /root/screen.bmp
+scrcap --backend vga -f pbm /root/screen.pbm
+.fi
+.SH PROJECT
+https://github.com/l00nix/ELKS-scrcap
